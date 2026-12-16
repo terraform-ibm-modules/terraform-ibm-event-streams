@@ -210,6 +210,11 @@ func setupSecurityEnforcedUpgradeOptions(t *testing.T, prefix string) *testschem
 		WaitJobCompleteMinutes: 360,
 		TerraformVersion:       terraformVersion,
 	})
+
+	uniqueResourceGroupName := generateUniqueResourceGroupName(options.Prefix)
+	_, _, err := sharedInfoSvc.CreateResourceGroup(uniqueResourceGroupName)
+	require.NoError(t, err, "Resource group creation should not have errored")
+
 	serviceCredentialSecrets := []map[string]interface{}{
 		{
 			"secret_group_name": fmt.Sprintf("%s-secret-group", options.Prefix),
@@ -302,7 +307,7 @@ func setupSecurityEnforcedUpgradeOptions(t *testing.T, prefix string) *testschem
 		{Name: "ibmcloud_api_key", Value: options.RequiredEnvironmentVars["TF_VAR_ibmcloud_api_key"], DataType: "string", Secure: true},
 		{Name: "prefix", Value: options.Prefix, DataType: "string"},
 		{Name: "region", Value: "us-south", DataType: "string"},
-		{Name: "existing_resource_group_name", Value: "Default", DataType: "string"},
+		{Name: "existing_resource_group_name", Value: uniqueResourceGroupName, DataType: "string"},
 		{Name: "existing_kms_instance_crn", Value: permanentResources["kp_dedicated_us_south_crn"], DataType: "string"},
 		{Name: "access_tags", Value: permanentResources["accessTags"], DataType: "list(string)"},
 		{Name: "resource_tags", Value: options.Tags, DataType: "list(string)"},
