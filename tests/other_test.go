@@ -9,7 +9,6 @@ import (
 	/*	"encoding/json" */
 
 	"github.com/IBM/go-sdk-core/v5/core"
-	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/terraform-ibm-modules/ibmcloud-terratest-wrapper/cloudinfo"
@@ -74,11 +73,6 @@ func TestFSCloudInSchematics(t *testing.T) {
 
 	err := options.RunSchematicTest()
 	assert.Nil(t, err, "This should not have errored")
-}
-
-func generateUniqueResourceGroupName(baseName string) string {
-	id := uuid.New().String()[:8] // Shorten UUID for readability
-	return fmt.Sprintf("%s-%s", baseName, id)
 }
 
 func setupSecurityEnforcedOptions(t *testing.T, prefix string) *testschematic.TestSchematicOptions {
